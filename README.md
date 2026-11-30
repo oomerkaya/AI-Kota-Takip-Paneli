@@ -1,6 +1,6 @@
 # AI Kota Paneli
 
-**Claude**, **ChatGPT (Codex)** ve **Gemini (Antigravity)** kotalarını tek bir yerel sayfada gösteren küçük bir Windows uygulaması. Panelde her penceredeki kullanım yüzdesi, ne zaman sıfırlanacağı, son 7 günlük geçmiş ve kota dolmak üzereyken gelen Windows bildirimleri bulunur.
+**Claude**, **ChatGPT (Codex)** ve **Gemini (Antigravity)** kotalarını tek bir yerel sayfada gösteren küçük bir Windows uygulaması. Panelde her penceredeki kullanım yüzdesi, ne zaman sıfırlanacağı, her kartta son 7 günlük geçmiş grafiği ve kota dolmak üzereyken gelen Windows bildirimleri bulunur.
 
 Limitler ve plan adları elle girilmez. Hepsi bilgisayarında zaten kurulu olan araçların kendi verisinden okunur. Panel sadece bu bilgisayarda çalışır ve verini hiçbir yere göndermez.
 
@@ -19,7 +19,7 @@ Limitler ve plan adları elle girilmez. Hepsi bilgisayarında zaten kurulu olan 
   - **Claude:** 5 saatlik oturum ve haftalık limit. Haftalık kullanımın Claude Code, Chats ve Cowork arasındaki dağılımı da görünür.
   - **Codex:** hesabının planına göre birincil ve ikincil pencereler (5 saat, haftalık ya da 30 gün).
   - **Antigravity:** her model grubu için haftalık ve 5 saatlik pencere.
-- **7 günlük geçmiş.** Grafik yerel bir SQLite dosyasından çizilir. Panelin kapalı olduğu süreler grafikte boşluk olarak kalır.
+- **Her kartta 7 günlük geçmiş.** Her servisin kendi küçük grafiği var; çizgi uçlarında güncel değer yazar. Eksen verinin başladığı yerden şimdiye kadar uzanır (en fazla 7 gün). Panelin 15 dakikadan uzun kapalı kaldığı süreler boşluk olarak görünür. Renkler renk körlüğü simülasyonundan geçirildi ve her seri ayrıca farklı çizgi deseniyle çiziliyor.
 - **Bildirimler.** Bir pencere %80'i geçince ya da sıfırlanınca Windows bildirimi gelir. Her döngüde en fazla bir kez gelir, panel yeniden başlasa da tekrarlamaz.
 - **Hataya dayanıklı.** Bir kaynak bozulursa sadece onun kartında uyarı çıkar ve son bilinen değer görünmeye devam eder.
 - **Açık ve koyu tema.** Sistem temasına uyar. İnternetten hiçbir dosya yüklenmez.
@@ -39,7 +39,7 @@ Limitler ve plan adları elle girilmez. Hepsi bilgisayarında zaten kurulu olan 
    Her okuyucu sonucu aynı biçime çevirir: plan, pencere, kullanılan yüzde, sıfırlanma zamanı.
 2. **Zamanlayıcı** (`app/scheduler.py`) okuyucuları birbirinden bağımsız çalıştırır. Bir okuyucu hata verirse son başarılı değeri saklar ve beklemeyi 5 dakikadan başlayıp en fazla 60 dakikaya kadar artırır.
 3. **Depo ve bildirimler.** Okumalar `data/history.db` dosyasına yazılır ve 30 gün tutulur (`app/store.py`). Eşik ve sıfırlanma bildirimleri `app/notify.py` içinde üretilir.
-4. **Yerel API** (`app/main.py`) yalnızca `127.0.0.1:8765` adresinde dinler. Tarayıcıdaki sayfa (`web/`) durumu 30 saniyede, grafiği 5 dakikada bir yeniler.
+4. **Yerel API** (`app/main.py`) yalnızca `127.0.0.1:8765` adresinde dinler. Tarayıcıdaki sayfa (`web/`) durumu 30 saniyede, grafikleri 2 dakikada bir yeniler.
 
 ## Gereksinimler
 
