@@ -1,0 +1,47 @@
+{
+ "response": {
+  "description": "Within each group, models share a weekly limit and a 5-hour limit.",
+  "groups": [
+   {
+    "displayName": "redacted",
+    "description": "Models within this group: Gemini Models",
+    "buckets": [
+     {
+      "bucketId": "example-1",
+      "displayName": "redacted",
+      "window": "weekly",
+      "remainingFraction": 0.999,
+      "resetTime": "2030-01-04T12:00:00Z"
+     },
+     {
+      "bucketId": "example-2",
+      "displayName": "redacted",
+      "window": "5h",
+      "remainingFraction": 1,
+      "resetTime": "2030-01-01T05:00:00Z"
+     }
+    ]
+   },
+   {
+    "displayName": "redacted",
+    "description": "Models within this group: Claude and GPT models",
+    "buckets": [
+     {
+      "bucketId": "example-3",
+      "displayName": "redacted",
+      "window": "weekly",
+      "remainingFraction": 0.6,
+      "resetTime": "2030-01-06T12:00:00Z"
+     },
+     {
+      "bucketId": "example-4",
+      "displayName": "redacted",
+      "window": "5h",
+      "remainingFraction": 0.25,
+      "resetTime": "2030-01-01T05:00:00Z"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "five_hour": {
+  "utilization": 72.0,
+  "resets_at": "2030-01-01T05:00:00.123456+00:00",
+  "limit_dollars": null
+ },
+ "seven_day": {
+  "utilization": 35.0,
+  "resets_at": "2030-01-05T20:00:00.123456+00:00",
+  "limit_dollars": null
+ },
+ "seven_day_opus": null,
+ "seven_day_sonnet": null,
+ "some_future_field": null,
+ "extra_usage": {
+  "is_enabled": false
+ },
+ "limits": [
+  {
+   "kind": "session",
+   "group": "session",
+   "percent": 72,
+   "severity": "normal",
+   "resets_at": "2030-01-01T05:00:00.123456+00:00",
+   "scope": null,
+   "is_active": true
+  },
+  {
+   "kind": "weekly_all",
+   "group": "weekly",
+   "percent": 35,
+   "severity": "normal",
+   "resets_at": "2030-01-05T20:00:00.123456+00:00",
+   "scope": null,
+   "is_active": false
+  }
+ ],
+ "seven_day_breakdown": {
+  "as_of": "2030-01-01T00:00:00+00:00",
+  "rows": [
+   {
+    "key": "claude_code",
+    "display_name": "Claude Code",
+    "percent": 80,
+    "percent_of_limit": 28
+   },
+   {
+    "key": "chat",
+    "display_name": "Chats",
+    "percent": 20,
+    "percent_of_limit": 7
+   }
+  ]
+ }
+}

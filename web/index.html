@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Kota Paneli</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-head">
+      <div><p class="eyebrow">KULLANIM DURUMU</p><h1>AI Kota Paneli</h1></div>
+      <div id="updated" class="updated">Bağlanıyor…</div>
+    </header>
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <section class="history-section">
+      <div class="section-head"><div><p class="eyebrow">YEREL GEÇMİŞ</p><h2>Son 7 gün</h2></div><span>Her 5 dakikada güncellenir</span></div>
+      <div class="chart-wrap"><canvas id="history" aria-label="Son yedi günlük kota kullanımı grafiği"></canvas></div>
+    </section>
+    <footer>Veriler bu cihazda tutulur.</footer>
+  </main>
+  <script src="/static/chart.umd.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

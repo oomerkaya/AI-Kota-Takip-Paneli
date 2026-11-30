@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>AI Kota Paneli — çalışma mantığı</title>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7d74"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#d5ded8;stroke-width:1.5}
+      .src{fill:#eef6f1;stroke:#9fcbb3;stroke-width:1.5}
+      .core{fill:#16845b;stroke:#0f6345;stroke-width:1.5}
+      .out{fill:#f4f1fb;stroke:#c4b3e6;stroke-width:1.5}
+      .t{font-size:15px;font-weight:700;fill:#18231f}
+      .s{font-size:12px;fill:#4f5f57}
+      .m{font-size:11px;fill:#6b7d74;font-family:Consolas, Menlo, monospace}
+      .w{font-size:15px;font-weight:700;fill:#ffffff}
+      .ws{font-size:12px;fill:#d8f0e4}
+      .h{font-size:11px;font-weight:700;letter-spacing:.12em;fill:#6b7d74}
+      .line{stroke:#6b7d74;stroke-width:1.6;fill:none;marker-end:url(#ok)}
+      .dash{stroke:#b9c6bf;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    </style>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="#f7faf8"/>
+
+  <text x="40" y="44" class="h">1 · YEREL KAYNAKLAR (salt okunur)</text>
+  <text x="372" y="44" class="h">2 · OKUYUCULAR</text>
+  <text x="664" y="44" class="h">3 · ÇEKİRDEK</text>
+
+  <!-- Kaynaklar -->
+  <rect x="40" y="62" width="290" height="96" rx="12" class="src"/>
+  <text x="58" y="90" class="t">Claude</text>
+  <text x="58" y="112" class="m">~/.claude/.credentials.json</text>
+  <text x="58" y="132" class="s">token → api.anthropic.com/api/oauth/usage</text>
+  <text x="58" y="149" class="s">(HTTPS, yönlendirme yok)</text>
+
+  <rect x="40" y="180" width="290" height="96" rx="12" class="src"/>
+  <text x="58" y="208" class="t">ChatGPT · Codex</text>
+  <text x="58" y="230" class="m">~/.codex/sessions/…/rollout-*.jsonl</text>
+  <text x="58" y="250" class="s">son "rate_limits" kaydı (dosya sonu)</text>
+  <text x="58" y="267" class="s">ağ isteği yok</text>
+
+  <rect x="40" y="298" width="290" height="96" rx="12" class="src"/>
+  <text x="58" y="326" class="t">Gemini · Antigravity</text>
+  <text x="58" y="348" class="m">~/.gemini/antigravity/daemon/hub_*.json</text>
+  <text x="58" y="368" class="s">yalnız agy.exe'ye ait hub → 127.0.0.1</text>
+  <text x="58" y="385" class="s">RetrieveUserQuotaSummary</text>
+
+  <!-- Okuyucular -->
+  <rect x="372" y="78" width="236" height="64" rx="12" class="box"/>
+  <text x="390" y="104" class="t">claude.py</text>
+  <text x="390" y="125" class="s">her 5 dakikada</text>
+  <rect x="372" y="196" width="236" height="64" rx="12" class="box"/>
+  <text x="390" y="222" class="t">codex.py</text>
+  <text x="390" y="243" class="s">her 2 dakikada</text>
+  <rect x="372" y="314" width="236" height="64" rx="12" class="box"/>
+  <text x="390" y="340" class="t">antigravity.py</text>
+  <text x="390" y="361" class="s">her 2 dakikada</text>
+
+  <path d="M330 110 H368" class="line"/>
+  <path d="M330 228 H368" class="line"/>
+  <path d="M330 346 H368" class="line"/>
+
+  <!-- Ortak model notu -->
+  <text x="372" y="398" class="s">Hepsi aynı biçime çevrilir:</text>
+  <text x="372" y="414" class="m">plan · pencere · kullanılan % · sıfırlanma</text>
+
+  <!-- Çekirdek -->
+  <rect x="664" y="78" width="256" height="104" rx="14" class="core"/>
+  <text x="684" y="108" class="w">Zamanlayıcı</text>
+  <text x="684" y="130" class="ws">kaynaklar birbirinden bağımsız</text>
+  <text x="684" y="148" class="ws">hata → son değer korunur</text>
+  <text x="684" y="166" class="ws">geri çekilme: 5 → 60 dk</text>
+
+  <path d="M608 110 C636 110 636 120 660 122" class="line"/>
+  <path d="M608 228 C640 228 640 150 660 140" class="line"/>
+  <path d="M608 346 C648 346 648 170 660 158" class="line"/>
+
+  <rect x="664" y="214" width="122" height="78" rx="12" class="box"/>
+  <text x="680" y="242" class="t">SQLite</text>
+  <text x="680" y="262" class="s">30 gün geçmiş</text>
+  <text x="680" y="280" class="m">data/history.db</text>
+
+  <rect x="798" y="214" width="122" height="78" rx="12" class="box"/>
+  <text x="814" y="242" class="t">Bildirim</text>
+  <text x="814" y="262" class="s">%80 ve sıfırlanma</text>
+  <text x="814" y="280" class="s">döngüde 1 kez</text>
+
+  <path d="M725 182 V210" class="line"/>
+  <path d="M859 182 V210" class="line"/>
+
+  <rect x="664" y="324" width="256" height="70" rx="12" class="out"/>
+  <text x="684" y="352" class="t">FastAPI · 127.0.0.1:8765</text>
+  <text x="684" y="374" class="m">/api/status · /api/history</text>
+
+  <path d="M725 292 V320" class="line"/>
+  <path d="M792 182 C792 250 792 290 792 320" class="dash"/>
+
+  <rect x="664" y="420" width="256" height="64" rx="12" class="out"/>
+  <text x="684" y="448" class="t">Tarayıcıdaki panel</text>
+  <text x="684" y="468" class="s">30 sn'de bir yenilenir · internet yok</text>
+  <path d="M792 394 V416" class="line"/>
+
+  <!-- Güvenlik notu -->
+  <rect x="40" y="432" width="568" height="52" rx="12" fill="#fff8e6" stroke="#ecd8a4" stroke-width="1.2"/>
+  <text x="58" y="454" class="t">Güvenlik</text>
+  <text x="58" y="473" class="s">Token'lar yalnız bellekte · hiçbir dosyaya yazılmaz · yalnız yerel Host · sıkı CSP</text>
+</svg>

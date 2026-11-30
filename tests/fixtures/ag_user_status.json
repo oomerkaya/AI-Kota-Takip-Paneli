@@ -1,0 +1,17 @@
+{
+ "userStatus": {
+  "name": "redacted",
+  "email": "redacted",
+  "planStatus": {
+   "planInfo": {
+    "teamsTier": "TEAMS_TIER_PRO",
+    "planName": "redacted"
+   },
+   "availablePromptCredits": 0
+  },
+  "userTier": {
+   "id": "example-tier",
+   "name": "redacted"
+  }
+ }
+}
