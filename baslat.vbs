@@ -1,10 +1,18 @@
 ' AI Kota Paneli baslatici: sunucu calismiyorsa konsolsuz baslatir, sonra paneli acar.
+' /sessiz : Windows acilisinda kullanilir. Tarayici acilmaz, sunucu arka planda baslar.
 Option Explicit
 Const URL = "http://127.0.0.1:8765/"
-Dim fso, sh, base, i, state, pyw
+Dim fso, sh, base, i, state, pyw, sessiz, bekleme, arg
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 base = fso.GetParentFolderName(WScript.ScriptFullName)
+
+sessiz = False
+For Each arg In WScript.Arguments
+  If LCase(arg) = "/sessiz" Then sessiz = True
+Next
+' Acilista disk ve CPU mesgul oldugu icin Python gec kalkabilir: sessiz modda 60 sn bekle.
+If sessiz Then bekleme = 120 Else bekleme = 20
 
 ' 0 = portta kimse yok, 1 = bu panel calisiyor, 2 = portu baska bir uygulama kullaniyor
 Function Probe()
@@ -38,7 +46,7 @@ If state = 0 Then
   End If
   sh.CurrentDirectory = base
   sh.Run """" & pyw & """ -m app.main", 0, False
-  For i = 1 To 20
+  For i = 1 To bekleme
     WScript.Sleep 500
     If Probe() = 1 Then Exit For
   Next
@@ -47,4 +55,4 @@ If state = 0 Then
     WScript.Quit 1
   End If
 End If
-sh.Run URL
+If Not sessiz Then sh.Run URL

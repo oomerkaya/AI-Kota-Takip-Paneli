@@ -55,12 +55,19 @@ cd AI-Kota-Takip-Paneli
 powershell -ExecutionPolicy Bypass -File kurulum.ps1
 ```
 
-`kurulum.ps1` bir sanal ortam (`.venv`) oluşturur, sabit sürümlü bağımlılıkları kurar ve masaüstüne **AI Kota Paneli** kısayolunu ekler.
+`kurulum.ps1` bir sanal ortam (`.venv`) oluşturur, sabit sürümlü bağımlılıkları kurar, masaüstüne **AI Kota Paneli** kısayolunu ekler ve paneli **Windows açılışında otomatik başlatılacak** şekilde ayarlar (yönetici izni gerekmez).
+
+Açılışta otomatik başlatmayı kapatmak için:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File kurulum.ps1 -OtomatikBaslatmaYok
+```
 
 ## Kullanım
 
-- **Açmak:** masaüstündeki **AI Kota Paneli** kısayoluna çift tıkla. Sunucu çalışmıyorsa arka planda, konsol penceresi açmadan başlar; ardından panel `http://127.0.0.1:8765` adresinde açılır. Panel zaten çalışıyorsa sadece tarayıcı açılır.
-- **Bildirimler** yalnızca sunucu çalışırken gelir. Bilgisayarı yeniden başlattıktan sonra kısayola bir kez tıkla.
+- **Açılışta:** Windows açılınca panel arka planda, konsol ve tarayıcı penceresi açmadan başlar. Bildirimler ve geçmiş kaydı bu sayede kendiliğinden çalışır.
+- **Paneli görmek:** masaüstündeki **AI Kota Paneli** kısayoluna çift tıkla; panel `http://127.0.0.1:8765` adresinde açılır. Sunucu herhangi bir sebeple kapalıysa kısayol önce onu başlatır.
+- **Bildirimler** yalnızca sunucu çalışırken gelir.
 - **Kapatmak:** Görev Yöneticisi'nde `pythonw.exe` sürecini sonlandır.
 
 ### Kartlardaki uyarılar
@@ -108,8 +115,8 @@ Hatalar `data/panel.log` dosyasına yazılır.
 ├── web/                   index.html · app.js · style.css · chart.umd.js
 ├── tests/                 birim testleri ve uydurma değerli örnek yanıtlar
 ├── docs/                  README görselleri
-├── baslat.vbs             konsolsuz başlatıcı (kısayol bunu çalıştırır)
-├── kurulum.ps1            sanal ortam, bağımlılıklar, masaüstü kısayolu
+├── baslat.vbs             konsolsuz başlatıcı (kısayollar bunu çalıştırır; /sessiz = tarayıcısız)
+├── kurulum.ps1            sanal ortam, bağımlılıklar, kısayollar, açılışta başlatma
 └── requirements.txt       sabit sürümlü bağımlılıklar
 ```
 
